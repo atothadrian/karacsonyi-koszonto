@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142a30">
+<title>Boldog karácsonyt!</title>
+<style>
+:root{--night:#142a30;--paper:#f8f5ed;--ink:#272722;--red:#963536;--gold:#e4ad55;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:#f5f2ea;font-family:var(--serif);overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}.flake{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.76;animation:fall linear infinite}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0);opacity:.2}}
+.hero{min-height:600px;height:71svh;max-height:850px;position:relative;display:flex;align-items:center;flex-direction:column;padding:32px 16px 24px;text-align:center}
+h1{font-size:clamp(2rem,7vw,2.55rem);margin:0;font-weight:700;letter-spacing:-.03em}.gift-stage{position:relative;width:min(320px,84vw);height:275px;margin-top:100px}
+.box{position:absolute;left:14%;right:14%;bottom:0;height:170px;border-radius:0 0 8px 8px;background:#963536;box-shadow:inset 0 18px #772b30;transition:height .7s ease}
+.lid{position:absolute;z-index:2;left:9%;right:9%;top:58px;height:48px;border-radius:4px;background:#a74b4d;box-shadow:inset 0 -7px #803437;transition:transform .65s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.band{position:absolute;z-index:3;top:58px;bottom:0;left:calc(50% - 15px);width:30px;background:var(--gold);transition:opacity .35s,transform .5s}
+.bow{position:absolute;z-index:4;top:24px;left:50%;width:150px;height:48px;transform:translateX(-50%);transition:transform .45s,opacity .3s}
+.bow:before,.bow:after{content:"";position:absolute;top:0;width:72px;height:41px;border-radius:85% 85% 58% 85%;background:#e8ae57;box-shadow:inset 0 -9px #bd8741}.bow:before{left:0;transform:rotate(12deg)}.bow:after{right:0;transform:scaleX(-1) rotate(12deg)}
+.knot{position:absolute;z-index:5;left:50%;top:42px;width:33px;height:29px;transform:translateX(-50%);border-radius:8px;background:#edbd6c}
+.gift{position:absolute;inset:0;width:100%;border:0;background:none;color:inherit;cursor:pointer;font:inherit}.gift:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:10px}
+.gift[data-step="1"] .bow{transform:translateX(-50%) scaleY(.42) translateY(57px);opacity:.9}.gift[data-step="2"] .bow,.gift[data-step="2"] .knot{opacity:0;transform:translate(-50%,-20px) scale(.5)}.gift[data-step="2"] .band{opacity:0;transform:scaleY(0)}
+.gift[data-step="3"] .lid{transform:translate(28px,-68px) rotate(24deg);opacity:0}.gift[data-step="3"] .bow,.gift[data-step="3"] .band,.gift[data-step="3"] .knot{opacity:0}.gift[data-step="3"] .box{height:170px}
+.beam{position:absolute;z-index:0;left:0;right:0;top:-78px;height:174px;background:linear-gradient(180deg,#f4e3a8b8,#f2d98980 77%,#f2d98900);clip-path:polygon(5% 0,95% 0,78% 100%,22% 100%);opacity:0;transition:opacity .7s}
+.sparkles{position:absolute;z-index:1;inset:-75px 0 0;opacity:0;transition:opacity .7s;background:radial-gradient(circle at 20% 20%,#fff 0 3px,transparent 4px),radial-gradient(circle at 78% 15%,#f8e6ab 0 4px,transparent 5px),radial-gradient(circle at 46% 32%,#fff 0 3px,transparent 4px),radial-gradient(circle at 12% 58%,#f8e6ab 0 3px,transparent 4px),radial-gradient(circle at 88% 55%,#fff 0 4px,transparent 5px),radial-gradient(circle at 65% 72%,#fff 0 2px,transparent 3px)}
+.gift[data-step="3"] .beam,.gift[data-step="3"] .sparkles{opacity:1}.gift[data-step="3"] .lid{z-index:-1}
+.hint{position:absolute;top:100%;left:0;right:0;margin:72px 0 0;font-size:1.04rem;min-height:25px}
+main{width:min(760px,100%);margin:0 auto;padding:10px 18px 56px;opacity:0;transform:translateY(15px);pointer-events:none;transition:opacity .9s,transform .9s}.unwrapped main{opacity:1;transform:none;pointer-events:auto}
+section{margin:20px auto 62px;scroll-margin-top:24px}h2{text-align:center;font-size:clamp(1.65rem,5vw,2.05rem);margin:0 0 24px}
+.envelope-wrap{display:flex;justify-content:center}.envelope{position:relative;width:min(350px,100%);height:205px;border:0;border-radius:3px;background:#f4efdf;box-shadow:0 5px 16px #0003;cursor:pointer;overflow:hidden;color:var(--ink)}.envelope:before,.envelope:after{content:"";position:absolute;inset:0}.envelope:before{background:#e7dfca;clip-path:polygon(0 0,50% 57%,100% 0)}.envelope:after{background:#eee7d6;clip-path:polygon(0 100%,50% 46%,100% 100%)}.seal{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff7e9;font-weight:bold;box-shadow:0 4px 8px #0004;border:3px solid #7d292e}
+.letter{display:none;background:var(--paper);color:var(--ink);padding:30px clamp(23px,7vw,58px);border-radius:3px;box-shadow:0 5px 16px #0003;transform:rotate(-.35deg);font-size:1.08rem;line-height:1.7}.letter.open{display:block;animation:paper .55s ease both}@keyframes paper{from{opacity:0;transform:translateY(15px) rotate(-1deg)}to{opacity:1;transform:rotate(-.35deg)}}.letter p{margin:0 0 17px}.letter p:last-child{margin-bottom:0}.signature{text-align:right;font-weight:bold;color:#963c3b;font-size:1.2em;margin-top:22px!important}
+.walnuts{text-align:center}.intro{margin:-8px 0 26px}.nut-row{display:flex;justify-content:center;gap:26px;flex-wrap:wrap}.nut{position:relative;font:inherit;color:#473420;background:#a97847;border:0;width:76px;height:70px;cursor:pointer;border-radius:48% 52% 50% 48%;box-shadow:inset -7px -6px #704a2a55, inset 4px 3px #d5a56d66;transition:filter .25s,transform .25s}.nut:before{content:"";position:absolute;inset:9px 24px;border:2px solid #744c2a;border-top-color:transparent;border-bottom-color:transparent;border-radius:50%}.nut:after{content:"";position:absolute;left:50%;top:8px;bottom:8px;border-left:2px solid #805632}.nut:hover,.nut:focus-visible{transform:translateY(-3px)}.nut:disabled{filter:brightness(.5);cursor:default}.nut.chosen{animation:crack .5s ease both;filter:none}@keyframes crack{50%{transform:scale(1.14) rotate(-8deg)}100%{transform:scale(.92)}}.fortune{display:none;margin:34px auto 0;padding:24px 18px;max-width:520px;background:var(--paper);color:var(--ink);font-size:1.25rem;line-height:1.5;box-shadow:0 5px 16px #0003;transform:rotate(-.5deg)}.fortune.visible{display:block;animation:paper .5s ease both}
+.feedback{max-width:520px;margin:auto}.group{margin:0 0 22px}.group-title{display:block;text-align:center;font-weight:bold;margin:0 0 14px}.choices{display:grid;gap:8px}.choice{display:block;text-align:center;background:#2c4148;border:1px solid #ffffff08;border-radius:3px;padding:14px 12px;cursor:pointer;transition:background .15s}.choice:has(input:checked){background:#51636a}.choice input{position:absolute;opacity:0;width:1px;height:1px}.choice:focus-within{outline:2px solid var(--gold)}input[type=text],textarea{width:100%;border:1px solid #d5c59677;border-radius:4px;padding:11px 12px;background:#f8f5ed;color:#262522;font:inherit}textarea{min-height:84px;resize:vertical}.send{display:block;width:100%;font:inherit;color:#fff7e9;background:#963536;border:0;border-radius:4px;padding:13px 20px;cursor:pointer}.thanks{display:block;text-align:center;margin-top:14px;color:#f6dfa0}footer{text-align:center;padding:8px 20px 34px}
+@media(max-width:480px){.hero{min-height:600px;height:71svh;padding-top:32px}.gift-stage{height:275px;margin-top:100px;width:min(320px,88vw)}.letter{padding:27px 24px}.feedback{padding:0 2px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<header class="hero">
+  <h1>Boldog karácsonyt!</h1>
+  <div class="gift-stage">
+    <button class="gift" id="gift" data-step="0" aria-label="Ajándékdoboz. Koppints a masnira.">
+      <span class="beam"></span><span class="sparkles"></span><span class="box"></span><span class="lid"></span><span class="band"></span><span class="bow"></span><span class="knot"></span>
+    </button>
+    <p class="hint" id="hint" aria-live="polite">Koppints a masnira.</p>
+  </div>
+</header>
+<main>
+  <section aria-labelledby="letter-title"><h2 id="letter-title">Írtam neked pár sort</h2>
+    <div class="envelope-wrap" id="envelope-wrap"><button class="envelope" id="envelope" aria-label="Boríték, nyisd ki"><span class="seal">nyisd ki</span></button></div>
+    <article class="letter" id="letter"><p>Szia!</p><p>Ezt most neked írom: hálás vagyok neked. Azért, amit idén tőled kaptam, a jó szóért, a közös nevetésekért, és azért, hogy számíthatok rád.</p><p>Lehet, hogy ritkán mondom, de sokat jelent nekem, hogy az életem része vagy.</p><p>Boldog, kellemes karácsonyi ünnepeket kívánok neked és a családodnak!</p><p class="signature">Simon</p></article>
+  </section>
+  <section class="walnuts" aria-labelledby="nuts-title"><h2 id="nuts-title">Törj fel egy diót</h2><p class="intro">Egyikben ott a jóslatod 2027-re. Csak egyet választhatsz.</p>
+    <div class="nut-row" role="group" aria-label="Válassz egy diót"><button class="nut" data-fortune="Jövőre valaki főz neked valami nagyon finomat. Ne kérdezd, mi van benne." aria-label="1. dió"></button><button class="nut" data-fortune="Jövőre egy kedves meglepetés érkezik, pont akkor, amikor szükséged lesz rá." aria-label="2. dió"></button><button class="nut" data-fortune="Jövőre sok nevetés és egy emlékezetes közös kaland vár rád." aria-label="3. dió"></button></div>
+    <p class="fortune" id="fortune" aria-live="polite"></p>
+  </section>
+  <section aria-labelledby="feedback-title"><h2 id="feedback-title">Na, milyen volt?</h2><form class="feedback" id="feedback">
+    <div class="group"><span class="group-title">Hogy tetszett?</span><div class="choices"><label class="choice"><input type="checkbox">Nagyon</label><label class="choice"><input type="checkbox">Megkönnyeztem</label><label class="choice"><input type="checkbox">Jót mosolyogtam</label><label class="choice"><input type="checkbox">Jövőre is kérek ilyet</label></div></div>
+    <div class="group"><span class="group-title">Melyik rész tetszett a legjobban?</span><div class="choices"><label class="choice"><input type="checkbox">Az ajándékbontás</label><label class="choice"><input type="checkbox">A levél</label><label class="choice"><input type="checkbox">A dió</label></div></div>
+    <div class="group"><label class="group-title" for="who">Hogy hívnak?</label><input id="who" type="text" autocomplete="name"></div>
+    <div class="group"><label class="group-title" for="msg">Írsz pár szót? (nem kötelező)</label><textarea id="msg"></textarea></div>
+    <button class="send" type="submit">Elküldöm</button><span class="thanks" id="thanks" aria-live="polite"></span>
+  </form></section>
+</main>
+<footer>Boldog karácsonyt!</footer>
+<script>
+const snow=document.querySelector('#snow');for(let i=0;i<42;i++){const f=document.createElement('i');f.className='flake';const size=2+Math.random()*5;f.style.cssText=`left:${Math.random()*100}%;width:${size}px;height:${size}px;animation-duration:${7+Math.random()*13}s;animation-delay:${-Math.random()*20}s;--drift:${Math.random()*90-45}px`;snow.appendChild(f)}
+const gift=document.querySelector('#gift'),hint=document.querySelector('#hint');const prompts=['Koppints a masnira.','Kibomlott. Jöhet a szalag!','Most jöhet a teteje.','Görgess lejjebb, van még.'];gift.addEventListener('click',()=>{let step=Number(gift.dataset.step);if(step>=3)return;step++;gift.dataset.step=step;hint.textContent=prompts[step];gift.setAttribute('aria-label',step===1?'Ajándékdoboz kibomlott. Jöhet a szalag!':step===2?'Ajándékdoboz. Most jöhet a teteje.':'Ajándékdoboz kinyitva.');if(step===3){document.body.classList.add('unwrapped')}});
+document.querySelector('#envelope').addEventListener('click',()=>{document.querySelector('#envelope-wrap').remove();const letter=document.querySelector('#letter');letter.classList.add('open');letter.scrollIntoView({behavior:'smooth',block:'center'})});
+document.querySelectorAll('.nut').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.nut').forEach(b=>b.disabled=true);button.classList.add('chosen');const result=document.querySelector('#fortune');result.textContent=button.dataset.fortune;result.classList.add('visible')}));
+document.querySelector('#feedback').addEventListener('submit',event=>{event.preventDefault();document.querySelector('#thanks').textContent='Köszönöm, hogy visszajeleztél!'});
+</script>
+</body>
+</html>
